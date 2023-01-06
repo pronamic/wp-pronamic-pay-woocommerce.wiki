@@ -1,8 +1,6 @@
 To create an order with certain payment providers, such as Mollie, the VAT rate must sometimes be passed on per payment line. WooCommerce has a complex tax system where multiple rates per order item are possible. The Pronamic Pay core library currently has no support for this. And many payment providers that we integrate with do not support this either. That's why for now we only set a percentage if there is only one rate. If there are multiple tax rates, we leave the percentage undefined. The official Mollie for WooCommerce plugin does this in a different way, they calculate the percentage based on the item price and the tax amount.
 
 ```php
-<?php
-
     /**
      * Calculate item tax percentage.
      *
